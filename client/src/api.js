@@ -1,0 +1,10 @@
+import axios from 'axios';
+const base = import.meta.env.VITE_API_URL || '/api';
+const api = axios.create({ baseURL: base });
+api.interceptors.request.use((c) => { const t = localStorage.getItem('token'); if (t) c.headers.Authorization = 'Bearer ' + t; return c; });
+export const errMsg = (e) => e?.response?.data?.message || 'Something went wrong. Please try again.';
+const host = base.startsWith('http') ? base.replace(/\/api\/?$/, '') : '';
+export const img = (u) => (!u ? '' : /^(https?:|data:)/.test(u) ? u : host + u);
+export const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+export const disc = (p) => (p && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0);
+export default api;
