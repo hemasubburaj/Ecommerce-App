@@ -69,7 +69,7 @@ const User = new Schema({
   name: { type: String, required: true, trim: true }, email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   phone: String, password: { type: String, required: true }, role: { type: String, enum: ['customer', 'admin'], default: 'customer' },
   wishlist: [{ type: OID, ref: 'Product' }], addresses: [Address], blocked: { type: Boolean, default: false },
-  resetToken: String, resetExpires: Date,
+  resetToken: String, resetExpires: Date, failedLogins: { type: Number, default: 0 }, lockUntil: Date,
 }, T);
 
 const Order = new Schema({

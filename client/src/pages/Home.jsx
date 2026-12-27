@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import api, { disc, img, inr } from '../api';
@@ -52,7 +53,7 @@ function Categories({ cats }) { // santhi-tiles
       {subs.length > 0 && <section className="mx-auto max-w-7xl px-4 pt-8"><h2 className="mb-3 text-xl text-maroon">Shop categories</h2>
         <div className="no-scrollbar flex gap-4 overflow-x-auto pb-2">{subs.map((s) => (
           <Link key={s._id} to={`/category/${s.slug}`} className="flex w-24 shrink-0 flex-col items-center gap-2 text-center">
-            <span className="h-20 w-20 overflow-hidden rounded-full border-2 border-[#eadfc9] bg-stone-100 transition hover:border-maroon">{s.image && <img src={img(s.image)} alt="" loading="lazy" className="h-full w-full object-cover" />}</span>
+            <span className="h-20 w-20 overflow-hidden rounded-full border-2 border-[#E8D7DE] bg-stone-100 transition hover:border-maroon">{s.image && <img src={img(s.image)} alt="" loading="lazy" className="h-full w-full object-cover" />}</span>
             <span className="text-xs font-semibold leading-tight">{s.name}</span>
           </Link>))}</div></section>}
     </>
@@ -66,7 +67,7 @@ function Shelf({ c, subs }) {
   return (
     <Section title={`Shop ${c.name}`} link={`/category/${c.slug}`}>
       {subs.length > 0 && <div className="no-scrollbar mb-5 flex gap-3 overflow-x-auto pb-1">{subs.map((s) => (
-        <Link key={s._id} to={`/category/${s.slug}`} className="flex shrink-0 items-center gap-2 rounded-xl border border-[#eadfc9] bg-white p-2 pr-4 transition hover:border-maroon">
+        <Link key={s._id} to={`/category/${s.slug}`} className="flex shrink-0 items-center gap-2 rounded-xl border border-[#E8D7DE] bg-white p-2 pr-4 transition hover:border-maroon">
           <span className="h-12 w-12 overflow-hidden rounded-lg bg-stone-100">{s.image && <img src={img(s.image)} alt="" loading="lazy" className="h-full w-full object-cover" />}</span>
           <span className="text-sm font-semibold leading-tight">{s.name}<span className="block text-xs font-normal text-stone-500">{s.count} products</span></span>
         </Link>))}</div>}
@@ -89,40 +90,80 @@ function Why() {
   );
 }
 
-function Reel({ v, onOpen }) {
-  const ref = useRef(); const [playing, setPlaying] = useState(false); const [muted, setMuted] = useState(true);
-  useEffect(() => {
+export const embedOf = (url) => { // video-embed
+  const u = String(url || '');
+  const ig = u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/i);
+  if (ig && !/instagram\.com\/share\//i.test(u)) { const k = ig[1].toLowerCase(); return { kind: 'instagram', src: `https://www.instagram.com/${k === 'p' ? 'p' : k === 'tv' ? 'tv' : 'reel'}/${ig[2]}/embed/` }; }
+  const yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?v=))([\w-]{11})/i);
+  if (yt) return { kind: 'youtube', id: yt[1], src: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1`, thumb: `https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg` };
+  return null;
+};
+
+function Reel({ v, onOpen, sound, setSound }) { // santhi-reels-2
+  const emb = embedOf(v.videoUrl); const external = !emb && /^https?:\/\/(www\.)?instagram\.com/i.test(v.videoUrl || ''); const yt = !!emb && emb.kind === 'youtube';
+  const ref = useRef(); const box = useRef(); const frame = useRef(); const [live, setLive] = useState(false);
+  const p = v.product; const poster = v.thumbnail ? img(v.thumbnail) : (emb && emb.thumb) || img(p.images?.[0]);
+  useEffect(() => { // uploaded video file: play only while on screen
     const el = ref.current; if (!el) return;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { if (!el.getAttribute('src')) el.setAttribute('src', img(v.videoUrl)); el.play().then(() => setPlaying(true)).catch(() => {}); }
-      else { el.pause(); setPlaying(false); }
+      if (e.isIntersecting) { if (!el.getAttribute('src')) el.setAttribute('src', img(v.videoUrl)); el.play().catch(() => {}); }
+      else { el.pause(); setSound(false); }
     }, { threshold: 0.6 });
     io.observe(el); return () => io.disconnect();
-  }, [v.videoUrl]);
-  const p = v.product;
+  }, [v.videoUrl]); // eslint-disable-line
+  useEffect(() => { // YouTube: load the player only while the card is on screen
+    if (!yt || !box.current) return;
+    const io = new IntersectionObserver(([e]) => { setLive(e.isIntersecting); if (!e.isIntersecting) setSound(false); }, { threshold: 0.6 });
+    io.observe(box.current); return () => io.disconnect();
+  }, [yt]); // eslint-disable-line
+  useEffect(() => {
+    if (ref.current) ref.current.muted = !sound;
+    if (frame.current && frame.current.contentWindow) frame.current.contentWindow.postMessage(JSON.stringify({ event: 'command', func: sound ? 'unMute' : 'mute', args: [] }), '*');
+  }, [sound]);
+  const badge = <span className="pointer-events-none absolute right-2 top-2 flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[11px] font-semibold text-white">{sound ? <><Volume2 size={13} /> Sound on</> : <><VolumeX size={13} /> Tap for sound</>}</span>;
   return (
-    <div className="relative aspect-[9/16] w-52 shrink-0 overflow-hidden rounded-2xl bg-stone-900 sm:w-60">
-      <video ref={ref} poster={img(v.thumbnail)} muted loop playsInline preload="none" className="h-full w-full cursor-pointer object-cover" onClick={() => onOpen(v)} />
-      <div className="absolute right-2 top-2 flex flex-col gap-2">
-        <button aria-label={playing ? 'Pause' : 'Play'} onClick={() => { const el = ref.current; if (el.paused) { el.play(); setPlaying(true); } else { el.pause(); setPlaying(false); } }} className="rounded-full bg-black/55 p-2 text-white">{playing ? <Pause size={16} /> : <Play size={16} />}</button>
-        <button aria-label={muted ? 'Unmute' : 'Mute'} onClick={() => { ref.current.muted = !muted; setMuted(!muted); }} className="rounded-full bg-black/55 p-2 text-white">{muted ? <VolumeX size={16} /> : <Volume2 size={16} />}</button>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3 text-white">
-        <div className="flex items-center gap-2"><img src={img(p.images?.[0])} alt="" className="h-10 w-10 rounded-lg object-cover" /><div className="min-w-0"><p className="truncate text-xs font-medium">{v.title || p.name}</p><p className="text-sm"><b>{inr(p.price)}</b> {disc(p) > 0 && <span className="text-xs text-gold">{disc(p)}% off</span>}</p></div></div>
-        <Link to={`/product/${p.slug}`} className="btn btn-gold mt-2 w-full !py-1.5 text-xs">Shop this product</Link>
-      </div>
+    <div ref={box} className="relative aspect-[9/16] w-[62%] shrink-0 snap-start overflow-hidden rounded-2xl bg-stone-900 sm:w-[40%] md:w-[30%] lg:w-[calc(20%-10px)]">
+      {yt ? (
+        <>
+          {live
+            ? <iframe ref={frame} title={p.name} src={`https://www.youtube-nocookie.com/embed/${emb.id}?autoplay=1&mute=1&loop=1&playlist=${emb.id}&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`} allow="autoplay; encrypted-media" className="pointer-events-none h-full w-full border-0 bg-black" />
+            : <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover" />}
+          <button type="button" onClick={() => setSound(!sound)} aria-label={`${p.name} video. Tap for sound`} className="absolute inset-0" />
+          {badge}
+        </>
+      ) : emb || external ? (
+        <button type="button" onClick={() => (external ? window.open(v.videoUrl, '_blank', 'noopener') : onOpen(v))} aria-label={`Play video: ${p.name}`} className="relative block h-full w-full">
+          <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/55 p-4 text-white"><Play size={26} /></span></span>
+          <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">{(emb && emb.kind) || 'instagram'}</span>
+        </button>
+      ) : (
+        <>
+          <video ref={ref} poster={img(v.thumbnail)} muted loop playsInline preload="none" onClick={() => setSound(!sound)} className="h-full w-full cursor-pointer object-cover" aria-label={`${p.name} video. Tap for sound`} />
+          {badge}
+        </>
+      )}
+      <Link to={`/product/${p.slug}`} className="absolute inset-x-2 bottom-2 flex items-center gap-2 rounded-xl bg-white/95 p-1.5 shadow-lg backdrop-blur transition hover:bg-white">
+        <img src={img(p.images?.[0])} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+        <span className="min-w-0 flex-1">
+          <span className="line-clamp-2 block text-xs font-semibold leading-tight text-stone-800">{p.name}</span>
+          <span className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-xs"><b className="text-maroon">{inr(p.price)}</b>{p.mrp > p.price && <><s className="text-stone-400">{inr(p.mrp)}</s><span className="font-bold text-green-700">{disc(p)}% OFF</span></>}</span>
+        </span>
+      </Link>
     </div>
   );
 }
 
 function Viewer({ v, onClose }) {
-  const ref = useRef(); const p = v.product;
+  const ref = useRef(); const p = v.product; const emb = embedOf(v.videoUrl);
   useEffect(() => { const k = (e) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); document.body.style.overflow = 'hidden'; return () => { window.removeEventListener('keydown', k); document.body.style.overflow = ''; }; }, [onClose]);
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="relative flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-2xl bg-black" onClick={(e) => e.stopPropagation()}>
+      <div className="relative flex max-h-full w-full max-w-md flex-col overflow-hidden rounded-2xl bg-black" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-white"><X size={18} /></button>
-        <video ref={ref} src={img(v.videoUrl)} poster={img(v.thumbnail)} autoPlay loop playsInline controls className="max-h-[75vh] w-full bg-black object-contain" />
+        {emb
+          ? <iframe title={v.title || p.name} src={emb.src} className="h-[78vh] w-full border-0 bg-white" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+          : <video ref={ref} src={img(v.videoUrl)} poster={img(v.thumbnail)} autoPlay loop playsInline controls className="max-h-[75vh] w-full bg-black object-contain" />}
         <div className="flex items-center gap-3 bg-white p-3"><img src={img(p.images?.[0])} alt="" className="h-12 w-12 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{p.name}</p><p className="text-sm font-semibold text-maroon">{inr(p.price)}</p></div><Link to={`/product/${p.slug}`} className="btn btn-primary !px-4">Shop</Link></div>
       </div>
     </div>
@@ -130,22 +171,32 @@ function Viewer({ v, onClose }) {
 }
 
 function Reels({ videos }) {
-  const [open, setOpen] = useState(null); if (!videos.length) return null;
+  const [open, setOpen] = useState(null); const [sound, setSound] = useState(null); if (!videos.length) return null;
   return (
-    <Section title="See It in Action – Tap to Shop" sub="Short videos from our products">
-      <div className="no-scrollbar flex gap-4 overflow-x-auto pb-2">{videos.map((v) => <Reel key={v._id} v={v} onOpen={setOpen} />)}</div>
-      {open && <Viewer v={open} onClose={() => setOpen(null)} />}
+    <Section title="See It in Action – Tap to Shop" sub="See our bestsellers up close. Tap a video for sound.">
+      <div className="no-scrollbar flex snap-x gap-3 overflow-x-auto pb-2">
+        {videos.map((v) => <Reel key={v._id} v={v} onOpen={setOpen} sound={sound === v._id} setSound={(on) => setSound((cur) => (on ? v._id : cur === v._id ? null : cur))} />)}
+      </div>
+      {open && createPortal(<Viewer v={open} onClose={() => setOpen(null)} />, document.body)}
     </Section>
   );
 }
 
-function Brands({ brands }) {
+const BRAND_TONES = [['#58152F', '#F3E6EB'], ['#70264B', '#F7F0F2'], ['#260B18', '#F3E6EB'], ['#C6A15B', '#180810'], ['#F3E6EB', '#58152F'], ['#180810', '#F3E6EB']];
+
+function Brands({ brands }) { // palette-brands
   if (!brands.length) return null; const list = [...brands, ...brands, ...brands, ...brands].slice(0, Math.max(brands.length * 2, 12)); const loop = [...list, ...list];
   return (
-    <section className="my-8 bg-gold-soft py-10">
-      <h2 className="mb-6 text-center text-2xl text-maroon sm:text-3xl">Top Brands. One Trusted Store.</h2>
-      <div className="marquee-wrap overflow-hidden"><div className="marquee flex items-center gap-6">
-        {loop.map((b, i) => <Link key={b._id + i} to={`/brand/${b.slug}`} title={b.name} className="flex h-20 w-40 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-white px-4 grayscale transition hover:scale-105 hover:border-gold hover:grayscale-0">{b.logo ? <img src={img(b.logo)} alt={b.name} loading="lazy" className="max-h-12 max-w-full object-contain" /> : <span className="font-display text-lg font-semibold text-maroon">{b.name}</span>}</Link>)}
+    <section className="my-8 bg-maroon py-10">
+      <h2 className="mb-6 text-center text-2xl text-white sm:text-3xl">Top Brands. One Trusted Store.</h2>
+      <div className="marquee-wrap overflow-hidden"><div className="marquee flex items-center gap-4">
+        {loop.map((b, i) => {
+          const t = BRAND_TONES[Math.max(0, brands.findIndex((x) => x._id === b._id)) % BRAND_TONES.length];
+          return (
+            <Link key={b._id + i} to={`/brand/${b.slug}`} title={b.name} style={b.logo ? { background: '#fff' } : { background: '#fff', color: '#85171c' }} className="flex h-20 w-44 shrink-0 items-center justify-center rounded-xl border border-black/10 px-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+              {b.logo ? <img src={img(b.logo)} alt={b.name} loading="lazy" className="max-h-12 max-w-full object-contain" /> : <span className="text-lg font-bold tracking-wide">{b.name}</span>}
+            </Link>);
+        })}
       </div></div>
     </section>
   );
@@ -200,15 +251,31 @@ function CountUp({ value }) {
   return <span ref={ref}>{txt}</span>;
 }
 
-function About({ s }) {
-  const has = s.aboutText || s.gallery?.length || s.stats?.length || s.mapEmbed; if (!has) return null;
+function About({ s }) { // santhi-about
+  const name = s.storeName || 'our store'; const wa = String(s.whatsapp || '').replace(/\D/g, ''); const pics = (s.gallery || []).slice(0, 3); const [first, ...more] = pics;
+  const text = s.aboutText || `Dheeran Furniture has been building bedroom, living room and pooja furniture for households across Tamil Nadu since 1997. What started as a Tirupur workshop is still run the same way today — combo packages priced fairly, delivered free across the state, and built to furnish a whole home at once.${s.address ? ' Visit us: ' + s.address + '.' : ''}`;
+  const mapSrc = s.mapEmbed ? ((String(s.mapEmbed).match(/src="([^"]+)"/) || [])[1] || String(s.mapEmbed).trim()) : '';
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10"><div className="grid gap-8 lg:grid-cols-2">
-      <div><h2 className="text-3xl text-maroon">{s.aboutTitle || 'About us'}</h2><p className="mt-3 whitespace-pre-line text-stone-600">{s.aboutText}</p>
-        {s.stats?.length > 0 && <div className="mt-6 grid grid-cols-3 gap-3">{s.stats.map((x, i) => <div key={i} className="rounded-xl bg-gold-soft p-4 text-center"><p className="font-display text-2xl text-maroon"><CountUp value={x.value} /></p><p className="text-xs text-stone-600">{x.label}</p></div>)}</div>}
-        {s.gallery?.length > 0 && <div className="mt-6 grid grid-cols-3 gap-2">{s.gallery.slice(0, 6).map((g) => <img key={g} src={img(g)} alt="Our store" loading="lazy" className="aspect-square rounded-xl object-cover" />)}</div>}</div>
-      {s.mapEmbed && <iframe title="Store location" src={s.mapEmbed} loading="lazy" className="h-80 w-full rounded-2xl border-0 lg:h-full lg:min-h-[22rem]" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />}
-    </div></section>
+    <section className="bg-cream py-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 lg:grid-cols-2">
+        <div className="relative min-h-[300px] overflow-hidden rounded-3xl bg-maroon">
+          {first ? <ParallaxImg src={img(first)} speed={0.06} /> : (
+            <>
+              <span className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-gold/25" /><span className="absolute -bottom-16 -left-10 h-64 w-64 rounded-full bg-gold/15" />
+              <div className="relative flex min-h-[300px] items-center justify-center p-8 text-center"><p className="text-4xl font-extrabold text-white">{name}</p></div>
+            </>)}
+          {more.length > 0 && <div className="absolute bottom-3 right-3 flex gap-2">{more.map((g) => <img key={g} src={img(g)} alt="" loading="lazy" className="h-20 w-20 rounded-xl border-2 border-white object-cover shadow" />)}</div>}
+        </div>
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-masala">Established 1997 · Tirupur</p>
+          <h2 className="mt-1 text-3xl text-maroon sm:text-4xl">{s.aboutTitle || 'Trust, quality and comfort — for over 25 years.'}</h2>
+          <p className="mt-3 whitespace-pre-line leading-7 text-stone-700">{text}</p>
+          {s.stats?.length > 0 && <div className="mt-6 grid grid-cols-3 gap-3">{s.stats.map((x, i) => <div key={i} className="rounded-xl border border-[#E8D7DE] bg-white p-4 text-center"><p className="text-2xl font-extrabold text-maroon"><CountUp value={x.value} /></p><p className="text-xs text-stone-600">{x.label}</p></div>)}</div>}
+          <div className="mt-6 flex flex-wrap gap-3"><Link to="/shop" className="btn btn-primary">Shop all products</Link>{wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="btn btn-outline">Chat on WhatsApp</a>}</div>
+        </div>
+      </div>
+      {mapSrc && <div className="mx-auto mt-8 max-w-7xl px-4"><iframe title="Store location" src={mapSrc} loading="lazy" className="h-72 w-full rounded-2xl border-0" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>}
+    </section>
   );
 }
 

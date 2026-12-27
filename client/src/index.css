@@ -1,13 +1,13 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 html { scroll-behavior: smooth; }
-body { font-family: Figtree, system-ui, sans-serif; color: #2b1f1f; background: #fff; }
+body { font-family: Figtree, system-ui, sans-serif; color: #260B18; background: #F7F0F2; }
 h1, h2, h3, .font-display { font-family: Figtree, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[13px] font-bold uppercase tracking-wide transition disabled:cursor-not-allowed disabled:opacity-50; }
 .btn-primary { @apply bg-maroon text-white hover:bg-maroon-dark; }
 .btn-gold { @apply bg-gold text-maroon-dark hover:brightness-95; }
 .btn-outline { @apply border border-maroon text-maroon hover:bg-maroon hover:text-white; }
 .input { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-maroon focus:outline-none focus:ring-1 focus:ring-maroon; }
-.card { @apply rounded-xl border border-[#eadfc9] bg-white; }
+.card { @apply rounded-xl border border-[#E8D7DE] bg-[#FFFCFA]; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 35s linear infinite; width: max-content; }
 .marquee-wrap:hover .marquee { animation-play-state: paused; }
@@ -17,7 +17,7 @@ h1, h2, h3, .font-display { font-family: Figtree, system-ui, sans-serif; font-we
 /* animatic-motion */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
 .reveal-in { opacity: 1; transform: none; }
-.page-in { animation: pagein .45s ease both; }
+.page-in { animation: pagein .45s ease backwards; }
 @keyframes pagein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .kenburns { animation: kenburns 9s ease-out both; }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
@@ -27,3 +27,51 @@ h1, h2, h3, .font-display { font-family: Figtree, system-ui, sans-serif; font-we
 .bump { animation: bump .4s ease; }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .page-in, .kenburns, .hero-text > *, .bump { animation: none; } }
+
+/* palette-theme */
+::selection { background: #C6A15B; color: #180810; }
+:focus-visible { outline: 2px solid #70264B; outline-offset: 2px; }
+.input { background: #FFFCFA; border-color: #E8D7DE; }
+.btn-primary:hover { background: #260B18; }
+
+/* royal-theme */
+h1, h2, h3, .font-display { font-family: 'Playfair Display', Georgia, serif; letter-spacing: 0; font-weight: 700; }
+body { background-image: radial-gradient(rgba(88, 21, 47, .045) 1px, transparent 1px); background-size: 22px 22px; }
+.btn-primary { background-image: linear-gradient(180deg, #A33C62, #58152F); box-shadow: inset 0 0 0 1px rgba(198, 161, 91, .4), 0 2px 6px rgba(24, 8, 16, .25); }
+.btn-primary:hover { background-image: linear-gradient(180deg, #360D20, #180810); }
+.btn-gold { background-image: linear-gradient(180deg, #D8B978, #C6A15B); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.btn-outline { border-width: 1.5px; }
+.card { box-shadow: 0 1px 2px rgba(88, 21, 47, .06); }
+
+
+/* santhi-style : maroon #85171c, gold #d0a967, ink #231f20 */
+:root { --maroon: #85171c; --maroon-d: #5e0f13; --gold: #d0a967; --ink: #231f20; --cream: #FBF6F1; --line: #ece4dc; }
+body { font-family: 'Albert Sans', system-ui, sans-serif; color: var(--ink); background: #fff; background-image: none; }
+h1, h2, h3, .font-display { font-family: 'Albert Sans', system-ui, sans-serif; color: var(--maroon); font-weight: 600; letter-spacing: 0; }
+main h2 { font-size: 24px; text-align: center; }
+@media (min-width: 768px) { main h2 { font-size: 36px; } }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.btn { border-radius: 6px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 12px 25px; transition: all .3s ease-in-out; box-shadow: none; }
+.btn-primary { background: var(--ink); background-image: none; color: #fff; }
+.btn-primary:hover { background: var(--maroon); background-image: none; color: #fff; }
+.btn-gold { background: var(--gold); background-image: none; color: var(--ink); }
+.btn-gold:hover { background: var(--maroon); color: #fff; }
+.btn-outline { background: transparent; color: var(--maroon); border: 1px solid var(--maroon); }
+.btn-outline:hover { background: var(--maroon); color: #fff; }
+
+.input { border-radius: 6px; background: #fff; border: 1px solid #ddd; }
+.input:focus { border-color: var(--maroon); box-shadow: 0 0 0 1px var(--maroon); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: none; transition: box-shadow .3s; }
+a.card:hover, .card.hover-lift:hover { box-shadow: 0 10px 28px rgba(0,0,0,.10); }
+
+header { background: #fff; box-shadow: 0 0 25px rgba(0,0,0,.10); }
+.bg-maroon { background-color: var(--maroon); }
+footer { background: var(--maroon); color: #f6e9ea; }
+footer a:hover { color: var(--gold); }
+
+.text-maroon { color: var(--maroon); }
+.price, [class*="price"] { color: #000; font-weight: 600; }
+.badge-sale, .badge { border-radius: 3px; }
+.bg-stone-50, .bg-gray-50, .bg-cream { background-color: var(--cream); }

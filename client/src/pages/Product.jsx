@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Heart, Minus, Plus, RotateCcw, Truck, X } from 'lucide-react';
 import api, { disc, errMsg, img, inr } from '../api';
@@ -49,15 +50,14 @@ export function Gallery({ images, name }) { // strip-gallery
           </>}
         </div>
       </div>
-      {open && (
+      {open && createPortal(
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90" role="dialog" aria-modal="true" aria-label={name} onClick={() => setOpen(false)}>
           <button type="button" onClick={stop(() => setOpen(false))} aria-label="Close" className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white hover:bg-white/25"><X /></button>
           {n > 1 && <button type="button" onClick={stop(() => go(-1))} aria-label="Previous image" className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white hover:bg-white/25"><ChevronLeft /></button>}
           <img src={img(images[i])} alt={name} className="max-h-[88vh] max-w-[92vw] object-contain" onClick={(e) => e.stopPropagation()} />
           {n > 1 && <button type="button" onClick={stop(() => go(1))} aria-label="Next image" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-3 text-white hover:bg-white/25"><ChevronRight /></button>}
           <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-3 py-1 text-sm text-white">{i + 1} / {n}</span>
-        </div>
-      )}
+        </div>, document.body)}
     </div>
   );
 }
@@ -88,7 +88,7 @@ export default function Product() {
       <div className="grid gap-8 md:grid-cols-2">
         <Gallery images={p.images?.length ? p.images : ['']} name={p.name} />
         <div>
-          {p.brand && <Link to={`/brand/${p.brand.slug}`} className="text-sm font-semibold text-gold hover:underline">{p.brand.name}</Link>}
+          {p.brand && <Link to={`/brand/${p.brand.slug}`} className="text-sm font-semibold text-masala hover:underline">{p.brand.name}</Link>}
           <h1 className="mt-1 text-3xl text-maroon">{p.name}</h1>
           <div className="mt-2 flex items-center gap-3 text-sm">{p.numReviews > 0 ? <Stars value={p.rating} n={p.numReviews} /> : <span className="text-stone-400">No reviews yet</span>}{p.sku && <span className="text-stone-400">SKU: {p.sku}</span>}</div>
           <div className="mt-4 flex items-baseline gap-3"><span className="text-3xl font-semibold text-maroon">{inr(price)}</span>{p.mrp > price && <><span className="text-lg text-stone-400 line-through">{inr(p.mrp)}</span><span className="rounded-full bg-maroon px-2 py-0.5 text-xs font-semibold text-white">{dc}% off</span></>}</div>

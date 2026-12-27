@@ -27,15 +27,7 @@ const GROUPS = [
   const title = `Kalyana Seervarisai Combo - ${total}-Piece Set (Demo)`;
   if (await M.Product.findOne({ slug: M.slugify(title) })) { console.log('This demo combo already exists.'); return process.exit(0); }
 
-  const parent =
-    (await M.Category.findOne({ slug: 'combos' })) ||
-    (await M.Category.findOne({ name: 'Combos', parent: null })) ||
-    (await M.Category.findOne({ name: 'Combos & Gift Sets', parent: null })) ||
-    (await M.Category.create({
-      name: 'Combos',
-      image: art('cat-combos', 'Combos', 20),
-      description: 'Complete sets at one combo price'
-    }));
+  const parent = (await M.Category.findOne({ name: 'Combos', parent: null })) || (await M.Category.findOne({ name: 'Combos & Gift Sets', parent: null })) || (await M.Category.create({ name: 'Combos', image: art('cat-combos', 'Combos', 20), description: 'Complete sets at one combo price' }));
   const sub = (await M.Category.findOne({ name: 'Paathiram Combos', parent: parent._id })) || (await M.Category.create({ name: 'Paathiram Combos', parent: parent._id, image: art('cat-paathiram-combos', 'Paathiram Combos', 30) }));
 
   const hero = art('seer-hero', 'Kalyana Seervarisai Combo', 12, `${total} pieces`);

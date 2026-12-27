@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "main": "index.js",
-  "scripts": { "start": "node index.js", "dev": "node --watch index.js", "seed": "node seed.js", "seed:seer": "node seed-seer.js", "seed:v2": "node seed-v2.js", "seed:set": "node seed-set.js", "seed:catalog": "node seed-catalog.js", "seed:more": "node seed-more.js" },
+  "scripts": { "start": "node index.js", "dev": "node --watch index.js", "seed": "node seed.js", "fix:nav": "node fix-combos-nav.js", "seed:seer": "node seed-seer.js", "seed:v2": "node seed-v2.js", "seed:set": "node seed-set.js", "seed:catalog": "node seed-catalog.js", "seed:more": "node seed-more.js" },
   "engines": { "node": ">=18" },
   "dependencies": {
     "bcryptjs": "^2.4.3", "cloudinary": "^2.5.1", "cors": "^2.8.5", "dotenv": "^16.4.5",

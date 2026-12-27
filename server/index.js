@@ -9,7 +9,19 @@ if (!SECRET) { console.error('JWT_SECRET is required in .env'); process.exit(1);
 const UP = path.join(__dirname, 'uploads'); fs.mkdirSync(UP, { recursive: true });
 const app = express();
 app.set('trust proxy', 1);
-app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  contentSecurityPolicy: { useDefaults: true, directives: {
+    scriptSrc: ["'self'", 'https://checkout.razorpay.com'],
+    styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+    fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+    imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
+    mediaSrc: ["'self'", 'blob:', 'https:'],
+    frameSrc: ["'self'", 'https://www.instagram.com', 'https://www.youtube-nocookie.com', 'https://api.razorpay.com', 'https://checkout.razorpay.com', 'https://www.google.com'],
+    connectSrc: ["'self'", 'https://api.razorpay.com', 'https://lumberjack.razorpay.com'],
+    upgradeInsecureRequests: null,
+  } },
+}));
 app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',') }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/uploads', express.static(UP, { maxAge: '7d' }));
@@ -21,7 +33,7 @@ const sign = (u) => jwt.sign({ id: u._id, role: u.role }, SECRET, { expiresIn: '
 const userOut = (u) => { const o = u.toObject(); delete o.password; delete o.resetToken; delete o.resetExpires; return o; };
 const auth = (req, res, next) => {
   const h = req.headers.authorization;
-  if (h && h.startsWith('Bearer ')) { try { req.user = jwt.verify(h.slice(7), SECRET); } catch (e) { /* ignore */ } }
+  if (h && h.startsWith('Bearer ')) { try { const d = jwt.verify(h.slice(7), SECRET); if (d.role === 'admin' && d.aud === 'admin') req.user = d; } catch (e) { /* ignore */ } }
   next();
 };
 const need = (req, res, next) => (req.user ? next() : res.status(401).json({ message: 'Please log in to continue' }));
@@ -32,6 +44,7 @@ const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s || '');
 const getSettings = async () => (await M.Setting.findOne({ key: 'main' })) || (await M.Setting.create({ key: 'main' }));
 const withBrandCat = (q) => q.populate('brand', 'name slug logo').populate('category', 'name slug');
 app.use(auth);
+app.use('/api/admin', require('./adminAuth')({ M, SECRET, w, err, userOut })); // separate admin router + gate
 
 // ---------- generic CRUD for admin-managed collections ----------
 function crud(name, Model, o = {}) {
@@ -75,6 +88,7 @@ app.post('/api/auth/register', w(async (req, res) => {
   res.status(201).json({ token: sign(u), user: userOut(u) });
 }));
 app.post('/api/auth/login', w(async (req, res) => {
+  throw err(410, 'Admin sign-in has moved to /admin/login');
   const u = await M.User.findOne({ email: String(req.body.email || '').toLowerCase() });
   if (!u || !(await bcrypt.compare(req.body.password || '', u.password))) throw err(401, 'Incorrect email or password');
   if (u.blocked) throw err(403, 'This account has been disabled');
@@ -206,7 +220,15 @@ crud('reviews', M.Review, { flag: 'approved', sort: { createdAt: -1 }, pop: [{ p
 // ---------- other content ----------
 const now = () => new Date();
 crud('banners', M.Banner, { pub: () => ({ $and: [{ $or: [{ startDate: null }, { startDate: { $lte: now() } }] }, { $or: [{ endDate: null }, { endDate: { $gte: now() } }] }] }) });
-crud('videos', M.Video, { pop: { path: 'product', select: 'name slug images price mrp' } });
+crud('videos', M.Video, {
+  pop: { path: 'product', select: 'name slug images price mrp' },
+  prep: (b) => {
+    const u = String(b.videoUrl || '');
+    if (/instagram\.com\/share\//i.test(u)) throw err(400, 'That is an Instagram share link. Open the reel in a browser and copy the address bar link (instagram.com/reel/XXXXX/) instead.');
+    if (/instagram\.com/i.test(u) && !/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/[\w-]+/i.test(u)) throw err(400, 'Paste the link of a specific reel or post, like https://www.instagram.com/reel/XXXXX/');
+    return b;
+  },
+});
 crud('collections', M.Collection, { pop: { path: 'products', match: { active: true }, populate: { path: 'brand', select: 'name' } } });
 crud('combos', M.Combo, {
   pop: { path: 'slots.options', select: 'name slug images price mrp stock variants active' },
@@ -438,5 +460,8 @@ app.use((e, req, res, next) => {
 });
 
 mongoose.connect(process.env.MONGO_URI).then(() => {
-  const port = process.env.PORT || 5000; app.listen(port, () => console.log('API running on :' + port));
+  const port = process.env.PORT || 5000; 
+app.get("/", (req, res) => { res.send("E-commerce API is Running Successfully!"); });
+
+app.listen(port, () => console.log('API running on :' + port));
 }).catch((e) => { console.error('MongoDB connection failed:', e.message); process.exit(1); });

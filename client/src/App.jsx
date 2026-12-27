@@ -1,8 +1,11 @@
+import "./royal-header-footer.css";
+import "./royal-luxury.css";
 import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout, Spinner, Empty } from './components';
 import { Link } from 'react-router-dom';
 import Home from './pages/Home';
+import About from './pages/About';
 const Shop = lazy(() => import('./pages/Shop'));
 const CollectionPage = lazy(() => import('./pages/Shop').then((m) => ({ default: m.CollectionPage })));
 const Product = lazy(() => import('./pages/Product'));
@@ -26,6 +29,7 @@ export default function App() {
     <Suspense fallback={<Spinner />}>
       <Routes>
         <Route path="admin/login" element={<AdminLogin />} />
+        <Route path="admin/*" element={<Admin />} caseSensitive={false} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="shop" element={<Shop />} />
@@ -46,8 +50,8 @@ export default function App() {
           <Route path="account" element={<Navigate to="/" replace />} />
           <Route path="order/:id" element={<OrderDetail />} />
           <Route path="page/:key" element={<Policy />} />
-          <Route path="about" element={<Policy about />} />
-          <Route path="admin/*" element={<Admin />} />
+          <Route path="about" element={<About />} />
+          
           <Route path="*" element={<Empty title="Page not found"><Link to="/" className="btn btn-primary">Back to home</Link></Empty>} />
         </Route>
       </Routes>

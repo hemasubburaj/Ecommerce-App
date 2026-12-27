@@ -17,14 +17,14 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     api.get('/settings').then((r) => setSettings(r.data)).catch(() => {});
-    if (!localStorage.getItem('token')) return setReady(true);
-    api.get('/auth/me').then((r) => { setUser(r.data);  }).catch(() => localStorage.removeItem('token')).finally(() => setReady(true));
+    if (!sessionStorage.getItem('token')) return setReady(true);
+    api.get('/auth/me').then((r) => { setUser(r.data);  }).catch(() => sessionStorage.removeItem('token')).finally(() => setReady(true));
   }, []);
   useEffect(() => localStorage.setItem('cart', JSON.stringify(cart)), [cart]);
   useEffect(() => localStorage.setItem('coupon', coupon), [coupon]);
 
-  const login = ({ token, user }) => { localStorage.setItem('token', token); setUser(user);  };
-  const logout = () => { localStorage.removeItem('token'); setUser(null); };
+  const login = ({ token, user }) => { sessionStorage.setItem('token', token); setUser(user);  };
+  const logout = () => { sessionStorage.removeItem('token'); setUser(null); };
 
   const add = (p, qty = 1, variant = null) => {
     const avail = variant ? variant.stock : p.stock;
