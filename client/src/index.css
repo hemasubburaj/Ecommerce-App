@@ -15,8 +15,16 @@ h1, h2, h3, .font-display { font-family: Figtree, system-ui, sans-serif; font-we
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } html { scroll-behavior: auto; } }
 
 /* animatic-motion */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal-in { opacity: 1; transform: none; }
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
 .page-in { animation: pagein .45s ease backwards; }
 @keyframes pagein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .kenburns { animation: kenburns 9s ease-out both; }
