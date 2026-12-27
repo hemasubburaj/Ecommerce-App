@@ -22,7 +22,24 @@ app.use(helmet({
     upgradeInsecureRequests: null,
   } },
 }));
-app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',') }));
+app.use(cors({
+  origin: (origin, callback) => {
+    const allowed = (process.env.CLIENT_URL || 'http://localhost:5173')
+      .split(',').map(url => url.trim());
+
+    if (!origin || allowed.includes(origin)) return callback(null, true);
+
+    try {
+      const host = new URL(origin).hostname;
+      if (
+        host === 'dheeranfurniture.netlify.app' ||
+        host.endsWith('--dheeranfurniture.netlify.app')
+      ) return callback(null, true);
+    } catch (e) {}
+
+    return callback(new Error('Not allowed by CORS'));
+  }
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use('/uploads', express.static(UP, { maxAge: '7d' }));
 
