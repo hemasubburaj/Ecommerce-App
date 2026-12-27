@@ -83,3 +83,112 @@ footer a:hover { color: var(--gold); }
 .price, [class*="price"] { color: #000; font-weight: 600; }
 .badge-sale, .badge { border-radius: 3px; }
 .bg-stone-50, .bg-gray-50, .bg-cream { background-color: var(--cream); }
+
+
+/* luxury-theme */
+:root {
+  --ivory: #FAF5EC;
+  --beige: #EFE4D3;
+  --champagne: #C8A96A;
+  --burgundy: #6B1F2A;
+  --maroon: #3A1218;
+  --grape: #43182F;
+  --line: #E4D6BE;
+  --ink: #2A1418;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+html {
+  scroll-padding-top: 8rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 9.5rem; }
+}
+
+body {
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+img { max-width: 100%; }
+
+.mx-auto.max-w-7xl {
+  padding-left: clamp(1rem, 3vw, 2rem);
+  padding-right: clamp(1rem, 3vw, 2rem);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #7E5A2B;
+}
+
+.btn {
+  letter-spacing: .14em;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition:
+    background-color .25s var(--ease),
+    color .25s var(--ease),
+    transform .25s var(--ease),
+    box-shadow .25s var(--ease),
+    border-color .25s var(--ease);
+}
+
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 12px 24px -12px rgba(107, 31, 42, .65),
+  inset 0 0 0 1px rgba(200, 169, 106, .55);
+}
+
+.btn-gold:hover:not(:disabled) {
+  box-shadow: 0 12px 24px -12px rgba(200, 169, 106, .8);
+}
+
+.btn-outline:hover:not(:disabled) {
+  box-shadow: 0 10px 20px -12px rgba(107, 31, 42, .5);
+}
+
+.input {
+  border-radius: 6px;
+  padding: .65rem .85rem;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+.input:focus {
+  border-color: var(--champagne);
+  box-shadow: 0 0 0 3px rgba(200, 169, 106, .28);
+  outline: none;
+}
+
+.card {
+  border-radius: 10px;
+  transition:
+    box-shadow .35s var(--ease),
+    border-color .35s var(--ease),
+    transform .35s var(--ease);
+}
+
+.card:hover {
+  box-shadow: 0 20px 40px -24px rgba(58, 18, 24, .4);
+}
+
+a, button { -webkit-tap-highlight-color: transparent; }
+table { border-collapse: collapse; }

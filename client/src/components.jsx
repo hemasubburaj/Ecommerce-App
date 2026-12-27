@@ -27,18 +27,18 @@ export function ProductCard({ p }) {
     <div className="group card flex h-full flex-col overflow-hidden transition hover:border-gold hover:shadow-md">
       <div className="relative aspect-square overflow-hidden bg-stone-50">
         <Link to={`/product/${p.slug}`} aria-label={p.name}>
-          <img src={img(p.images?.[0])} alt={p.name} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition duration-500 ${p.images?.[1] ? 'group-hover:opacity-0' : 'group-hover:scale-105'}`} />
-          {p.images?.[1] && <img src={img(p.images[1])} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100" />}
+          <img src={img(p.images?.[0])} alt={p.name} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${p.images?.[1] ? 'group-hover:opacity-0' : 'group-hover:scale-[1.06]'}`} />
+          {p.images?.[1] && <img src={img(p.images[1])} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100" />}
         </Link>
-        {d > 0 && <span className="absolute left-2 top-2 rounded-full bg-maroon px-2 py-0.5 text-xs font-semibold text-white">{d}% off</span>}
-        <button onClick={() => toggleWish(p._id)} aria-label="Toggle wishlist" className="absolute right-2 top-2 rounded-full bg-white/90 p-1.5 text-maroon shadow"><Heart size={16} fill={liked ? 'currentColor' : 'none'} /></button>
+        {d > 0 && <span className="absolute left-3 top-3 rounded-[3px] bg-maroon px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">{d}% off</span>}
+        <button onClick={() => toggleWish(p._id)} aria-label="Toggle wishlist" className="absolute right-3 top-3 rounded-full bg-white/95 p-2 text-maroon shadow-sm ring-1 ring-black/5 transition hover:bg-maroon hover:text-white"><Heart size={16} fill={liked ? 'currentColor' : 'none'} /></button>
         <button disabled={out} onClick={() => (p.variants?.length ? nav(`/product/${p.slug}`) : add(p))} className="btn btn-primary absolute inset-x-3 bottom-3 translate-y-14 !py-2 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 max-md:hidden">{out ? 'Out of stock' : p.variants?.length ? 'Select option' : 'Quick add'}</button>
       </div>
-      <div className="flex flex-1 flex-col p-3">
-        <p className="text-xs text-stone-500">{p.brand?.name || '\u00a0'}</p>
-        <Link to={`/product/${p.slug}`} className="mt-0.5 line-clamp-2 min-h-[2.5rem] text-sm font-medium hover:text-maroon">{p.name}</Link>
+      <div className="flex flex-1 flex-col p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">{p.brand?.name || '\u00a0'}</p>
+        <Link to={`/product/${p.slug}`} className="mt-1 line-clamp-2 min-h-[2.75rem] font-display text-[15px] font-semibold leading-snug text-stone-900 transition hover:text-maroon">{p.name}</Link>
         <div className="mt-1 h-5">{p.numReviews > 0 && <Stars value={p.rating} n={p.numReviews} />}</div>
-        <div className="mt-1 flex items-baseline gap-2"><span className="font-semibold text-maroon">{inr(p.price)}</span>{p.mrp > p.price && <span className="text-xs text-stone-400 line-through">{inr(p.mrp)}</span>}</div>
+        <div className="mt-1 flex items-baseline gap-2"><span className="font-display text-lg font-bold text-maroon">{inr(p.price)}</span>{p.mrp > p.price && <span className="text-xs text-stone-400 line-through">{inr(p.mrp)}</span>}</div>
         <p className={`text-xs ${out ? 'text-red-600' : p.stock <= 5 ? 'text-amber-600' : 'text-green-700'}`}>{out ? 'Out of stock' : p.stock <= 5 ? `Only ${p.stock} left` : 'In stock'}</p>
         <div className="mt-3 flex gap-2 md:hidden"><button disabled={out} onClick={() => (p.variants?.length ? nav(`/product/${p.slug}`) : add(p))} className="btn btn-primary flex-1 !py-2">Add</button></div>
         <Link to={`/product/${p.slug}`} className="btn btn-outline mt-3 !py-1.5 max-md:hidden">View product</Link>
@@ -47,9 +47,9 @@ export function ProductCard({ p }) {
   );
 }
 
-export const Grid = ({ items }) => <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">{items.map((p, i) => <Reveal key={p._id} delay={(i % 4) * 70} className="h-full"><ProductCard p={p} /></Reveal>)}</div>;
+export const Grid = ({ items }) => <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">{items.map((p, i) => <Reveal key={p._id} delay={(i % 4) * 70} className="h-full"><ProductCard p={p} /></Reveal>)}</div>;
 export const Orn = () => <span aria-hidden="true" className="mt-2 flex items-center gap-1.5"><i className="h-px w-12 bg-gold" /><i className="h-1.5 w-1.5 rotate-45 bg-gold" /><i className="h-px w-5 bg-gold/60" /></span>;
-export const Section = ({ title, sub, link, children }) => <Reveal as="section" className="mx-auto max-w-7xl px-4 py-8"><div className="mb-5 flex items-end justify-between gap-4"><div><h2 className="text-2xl text-maroon sm:text-3xl">{title}</h2><Orn />{sub && <p className="mt-1 text-sm text-stone-500">{sub}</p>}</div>{link && <Link to={link} className="shrink-0 text-sm font-semibold text-maroon hover:underline">View all</Link>}</div>{children}</Reveal>;
+export const Section = ({ title, sub, link, children }) => <Reveal as="section" className="mx-auto max-w-7xl px-4 py-10 sm:py-14"><div className="mb-5 flex items-end justify-between gap-4"><div><h2 className="text-[1.75rem] leading-tight text-maroon sm:text-4xl">{title}</h2><Orn />{sub && <p className="mt-2 text-sm tracking-wide text-stone-600">{sub}</p>}</div>{link && <Link to={link} className="shrink-0 text-sm font-semibold text-maroon hover:underline">View all</Link>}</div>{children}</Reveal>;
 
 function SearchBox({ onDone }) {
   const nav = useNavigate(); const { settings } = useApp(); const [q, setQ] = useState(''); const [res, setRes] = useState(null); const [open, setOpen] = useState(false);
@@ -162,7 +162,7 @@ function Footer() { // royal-footer
   const L = ({ to, children }) => <li><Link to={to} className="group inline-flex items-center gap-2 text-[#F3E6EB]/80 transition hover:text-white"><span className="h-px w-3 bg-gold/60 transition-all group-hover:w-5 group-hover:bg-gold" />{children}</Link></li>;
   const Head = ({ children }) => <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-gold">{children}<span className="h-px flex-1 bg-gold/30" /></p>;
   return (
-    <footer className="relative mt-16 bg-[#180810] text-[#F3E6EB]" style={{ backgroundImage: 'radial-gradient(circle at 15% 0%, rgba(198, 161, 91,.14), transparent 45%), repeating-linear-gradient(45deg, rgba(241, 228, 204,.025) 0 1px, transparent 1px 14px)' }}>
+    <footer className="relative mt-16 bg-[#180810] text-[#F3E6EB]" style={{ backgroundImage: 'radial-gradient(circle at 15% 0%, rgba(198, 161, 91,.14), transparent 45%), radial-gradient(circle at 90% 100%, rgba(67,24,47,.6), transparent 50%), repeating-linear-gradient(45deg, rgba(243, 233, 214,.025) 0 1px, transparent 1px 14px)' }}>
       <div className="h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
       <div className="mx-auto max-w-7xl px-4 pt-12">
         <div className="rounded-2xl border border-gold/40 bg-gradient-to-r from-[#58152F] via-[#260B18] to-[#58152F] p-6 shadow-2xl sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">

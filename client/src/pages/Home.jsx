@@ -11,14 +11,14 @@ function Hero({ banners }) {
   useEffect(() => { if (n < 2) return; const t = setInterval(() => setI((x) => (x + 1) % n), 5500); return () => clearInterval(t); }, [n]);
   if (!n) return null;
   return (
-    <section className="relative mx-auto mt-4 max-w-7xl overflow-hidden rounded-2xl px-0 sm:px-4" aria-roledescription="carousel">
+    <section className="relative mx-auto mt-4 max-w-7xl overflow-hidden rounded-xl px-0 sm:px-4" aria-roledescription="carousel">
       <div className="relative aspect-[16/9] overflow-hidden sm:rounded-2xl md:aspect-[16/6]">
         {banners.map((b, k) => (
           <div key={b._id} className={`absolute inset-0 transition-opacity duration-700 ${k === i ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
             <ParallaxImg src={img(b.image)} alt={b.title || ''} speed={0.12} className={k === i ? 'kenburns' : ''} />
-            <div className="absolute inset-0 flex items-center bg-gradient-to-r from-black/55 to-transparent p-6 sm:p-12">
+            <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#240A10]/85 via-[#240A10]/45 to-transparent p-6 sm:p-14">
               <div key={k === i ? 'on' : 'off'} className={`max-w-lg text-white ${k === i ? 'hero-text' : 'opacity-0'}`}>
-                {b.title && <h2 className="text-2xl leading-tight sm:text-4xl">{b.title}</h2>}
+                {b.title && <h2 className="text-3xl leading-[1.08] sm:text-5xl">{b.title}</h2>}
                 {b.subtitle && <p className="mt-2 text-sm text-white/85 sm:text-base">{b.subtitle}</p>}
                 <Link to={b.link || '/shop'} className="btn btn-gold mt-5">{b.buttonText || 'Shop Now'}</Link>
               </div>
@@ -40,10 +40,10 @@ function Categories({ cats }) { // santhi-tiles
     <>
       <section className="mx-auto max-w-7xl px-4 pt-6"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {top.map((c) => (
-          <Link key={c._id} to={`/category/${c.slug}`} className="group relative min-h-[180px] overflow-hidden rounded-2xl bg-maroon text-white">
+          <Link key={c._id} to={`/category/${c.slug}`} className="group relative min-h-[200px] overflow-hidden rounded-xl bg-maroon text-white ring-1 ring-gold/30">
             {c.image && <img src={img(c.image)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60 transition duration-500 group-hover:scale-105" />}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-            <div className="relative flex min-h-[180px] flex-col justify-end p-5">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#240A10]/85 via-[#240A10]/35 to-transparent" />
+            <div className="relative flex min-h-[200px] flex-col justify-end p-6">
               <h3 className="text-2xl">{c.name}</h3>{c.description && <p className="text-sm text-white/80">{c.description}</p>}
               <span className="mt-3 inline-flex w-fit rounded-lg bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-maroon">Shop now</span>
               <p className="mt-2 text-xs text-white/85">{c.count} products{c.minPrice != null && <> · From {inr(c.minPrice)}</>} →</p>
