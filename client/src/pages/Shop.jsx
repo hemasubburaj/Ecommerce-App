@@ -29,7 +29,7 @@ export default function Shop() {
       <button className="btn btn-outline w-full" onClick={() => { setPrice({ min: '', max: '' }); setSp(sp.get('q') ? { q: sp.get('q') } : {}); }}>Clear all filters</button>
     </div>);
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
       <nav className="mb-3 text-xs text-stone-500"><Link to="/">Home</Link> / <Link to="/shop">Shop</Link>{cur && <> / <span className="text-stone-800">{cur.name}</span></>}</nav>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-3xl text-maroon">{title}</h1>{data && <p className="text-sm text-stone-500">{data.total} products</p>}</div>
         <div className="flex gap-2"><button className="btn btn-outline lg:hidden" onClick={() => setDrawer(true)}><SlidersHorizontal size={16} />Filters</button>
@@ -51,5 +51,5 @@ export function CollectionPage() {
   useMeta(c?.title, c?.description);
   if (err) return <Empty title="Collection not found"><Link to="/shop" className="btn btn-primary">Browse products</Link></Empty>;
   if (!c) return <Spinner />;
-  return <div className="mx-auto max-w-7xl px-4 py-8"><h1 className="text-3xl text-maroon">{c.title}</h1><p className="mb-6 mt-1 text-stone-500">{c.description}</p>{c.products?.length ? <Grid items={c.products} /> : <Empty title="No products in this collection yet" />}</div>;
+  return <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12"><h1 className="text-3xl text-maroon">{c.title}</h1><p className="mb-6 mt-1 text-stone-500">{c.description}</p>{c.products?.length ? <Grid items={c.products} /> : <Empty title="No products in this collection yet" />}</div>;
 }

@@ -284,3 +284,78 @@ footer {
     filter: blur(65px);
   }
 }
+
+
+/* Luxury curved frame */
+
+.luxury-product-frame {
+    position: relative;
+    border: 1px solid #c6a15b !important;
+    border-radius: 20px 5px 20px 5px !important;
+    background-clip: padding-box;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    transition: border-color .3s ease,
+                box-shadow .3s ease;
+}
+
+.luxury-product-frame:hover {
+    border-color: #e3c48b !important;
+    box-shadow: 0 6px 22px rgba(198,161,91,.25);
+}
+
+.luxury-product-frame > div:first-child {
+    border-radius: 19px 4px 0 0;
+}
+
+
+/* Elite luxury product frame */
+.luxury-product-frame {
+    position: relative;
+    background: linear-gradient(
+        145deg, #211c20, #100e12 65%, #1c171a
+    ) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    isolation: isolate;
+    transition: transform .3s ease,
+                filter .3s ease !important;
+
+    --cut: 12px;
+
+    -webkit-mask:
+        radial-gradient(circle at 0 0,
+        transparent var(--cut), #000 calc(var(--cut) + 1px)) top left,
+        radial-gradient(circle at 100% 0,
+        transparent var(--cut), #000 calc(var(--cut) + 1px)) top right,
+        radial-gradient(circle at 0 100%,
+        transparent var(--cut), #000 calc(var(--cut) + 1px)) bottom left,
+        radial-gradient(circle at 100% 100%,
+        transparent var(--cut), #000 calc(var(--cut) + 1px)) bottom right;
+    -webkit-mask-size: 51% 51%;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.luxury-product-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(211, 178, 113, .65);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.luxury-product-frame:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.08);
+}
+
+.luxury-product-frame > div:first-child {
+    border-radius: 0 !important;
+}
+
+.luxury-product-frame h3 {
+    color: #f1e7d5 !important;
+    font-weight: 600;
+    letter-spacing: .35px;
+}
+

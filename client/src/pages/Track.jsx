@@ -39,7 +39,7 @@ export function OrderDetail() {
     <div className="mx-auto max-w-md px-4 py-12"><form onSubmit={(e) => { e.preventDefault(); if (!/^\d{10}$/.test(phone)) return setErr('Enter the 10-digit mobile number used for this order'); load(phone); }} className="card space-y-4 p-6"><h1 className="text-2xl text-maroon">Confirm your mobile number</h1>
       <input className="input" inputMode="numeric" maxLength={10} placeholder="10-digit mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} />{err && <p className="text-sm text-red-600">{err}</p>}<button className="btn btn-primary w-full">View order</button><Link to="/track" className="block text-center text-sm text-maroon">Use order number instead</Link></form></div>
   );
-  return <div className="mx-auto max-w-3xl px-4 py-8">
+  return <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
     {sp.get('placed') && <div className="mb-5 rounded-2xl bg-gold-soft p-5 text-center"><h1 className="text-2xl text-maroon">Thank you! Your order is placed.</h1><p className="mt-1 text-sm text-stone-600">Save your order number <b className="font-mono">#{o._id.slice(-8).toUpperCase()}</b> and your mobile number to track this order.</p></div>}
     <div className="card space-y-5 p-5"><div className="flex flex-wrap justify-between gap-2"><div><p className="text-xs text-stone-500">Order</p><p className="font-mono text-sm">#{o._id.slice(-8).toUpperCase()}</p></div><div className="text-right text-sm"><p className="capitalize">Status: <b>{o.status}</b></p><p className="capitalize">Payment: {o.payment.method === 'cod' ? 'Cash on delivery' : 'Online'} · {o.payment.status}</p></div></div>
       <Tracker o={o} />{o.tracking && <p className="text-sm">Tracking ID: <b>{o.tracking}</b></p>}

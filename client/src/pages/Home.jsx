@@ -82,7 +82,7 @@ function Why() {
   const { settings: s } = useApp(); const wa = String(s.whatsapp || '').replace(/\D/g, '');
   const items = [['Secure checkout', 'UPI, cards & net banking', '/shop'], ['Easy order tracking', 'Track your order any time', '/track'], wa ? ['WhatsApp support', 'Chat with us', `https://wa.me/${wa}`] : ['Wishlist', 'Save items for later', '/wishlist'], ['Shop all products', 'Explore the full range →', '/shop']];
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10"><h2 className="mb-5 text-2xl text-maroon sm:text-3xl">Why customers choose {s.storeName || 'us'}</h2>
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:py-14"><h2 className="mb-5 text-2xl text-maroon sm:text-3xl">Why customers choose {s.storeName || 'us'}</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{items.map(([t, sub, href]) => {
         const body = <><p className="text-base font-bold text-maroon">{t}</p><p className="mt-1 text-sm text-stone-500">{sub}</p></>;
         return href.startsWith('http') ? <a key={t} href={href} target="_blank" rel="noreferrer" className="card block p-5 transition hover:border-maroon">{body}</a> : <Link key={t} to={href} className="card block p-5 transition hover:border-maroon">{body}</Link>;
@@ -205,7 +205,7 @@ function Brands({ brands }) { // palette-brands
 function Combo({ c }) {
   if (!c.products?.length) return null;
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8"><div className="grid gap-5 lg:grid-cols-3">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:py-14"><div className="grid gap-5 lg:grid-cols-3">
       <div className="relative overflow-hidden rounded-2xl bg-maroon p-7 text-white">
         {c.image && <ParallaxImg src={img(c.image)} speed={0.1} className="opacity-25" />}
         <div className="relative"><h2 className="text-3xl text-gold">{c.title}</h2><p className="mt-2 text-white/85">{c.description}</p>

@@ -192,3 +192,9 @@ img { max-width: 100%; }
 
 a, button { -webkit-tap-highlight-color: transparent; }
 table { border-collapse: collapse; }
+
+/* luxury-theme-2 */
+main h1.text-3xl { font-size: clamp(1.875rem, 3vw, 2.5rem); line-height: 1.1; }
+main nav.text-xs { letter-spacing: .06em; }
+main nav.text-xs a:hover { color: #6B1F2A; }
+@media (max-width: 480px) { .btn { padding-left: 1.1rem; padding-right: 1.1rem; } }

@@ -1,0 +1,161 @@
+/* PREMIUM FURNITURE SHOWROOM */
+
+.showroom-header {
+  background: #fffdf8 !important;
+  box-shadow: 0 3px 18px rgba(62, 43, 28, .09) !important;
+}
+
+.showroom-header > div:has(form[role="search"]) {
+  background: #fffdf8 !important;
+  border-color: #e5dacb !important;
+}
+
+.showroom-header form[role="search"] {
+  background: #f5efe6 !important;
+  border: 1px solid #dfd2c0 !important;
+  border-radius: 8px !important;
+}
+
+.showroom-header form[role="search"] button {
+  background: #62452f !important;
+  color: white !important;
+  border-radius: 6px !important;
+}
+
+.showroom-header nav {
+  background: #60452f !important;
+  color: #fffaf1 !important;
+  box-shadow: none !important;
+}
+
+.showroom-header nav a:hover {
+  color: #e5c8a3 !important;
+}
+
+.showroom-header nav .absolute {
+  background: #fffcf6 !important;
+  color: #3d3026 !important;
+  border-color: #d6bfa2 !important;
+}
+
+.showroom-header nav .absolute a:hover {
+  color: #765337 !important;
+}
+
+.showroom-header .text-maroon {
+  color: #493326 !important;
+}
+
+.showroom-header nav .text-maroon {
+  color: #493326 !important;
+}
+
+.showroom-header nav > div:first-child > div > a {
+  color: #fffaf1;
+}
+
+.showroom-header .bg-maroon-dark {
+  background: #3d2c20 !important;
+}
+
+.showroom-header .bg-gold {
+  background: #c8a77d !important;
+}
+
+.showroom-header .border-gold,
+.showroom-header .border-gold\/60 {
+  border-color: #d8c7b2 !important;
+}
+
+/* Product cards */
+
+.luxury-product-frame {
+  background: #fffdf9 !important;
+  border: 1px solid #e7ddcf !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(67, 48, 32, .07) !important;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease !important;
+}
+
+.luxury-product-frame:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(67, 48, 32, .15) !important;
+  border-color: #c5ad90 !important;
+}
+
+.luxury-product-frame::before,
+.luxury-product-frame::after {
+  display: none !important;
+}
+
+.luxury-product-frame .text-maroon {
+  color: #65462f !important;
+}
+
+.luxury-product-frame .font-display {
+  font-family: Georgia, serif !important;
+}
+
+.luxury-product-frame .btn {
+  border-radius: 5px !important;
+  letter-spacing: .4px;
+}
+
+.luxury-product-frame .btn-primary {
+  background: #65462f !important;
+  color: #fffaf2 !important;
+  border-color: #65462f !important;
+}
+
+.luxury-product-frame .btn-outline {
+  background: transparent !important;
+  color: #65462f !important;
+  border: 1px solid #c8b69e !important;
+}
+
+.luxury-product-frame .btn-outline:hover {
+  background: #65462f !important;
+  color: white !important;
+}
+
+/* Elegant footer */
+
+.showroom-footer {
+  background: #493426 !important;
+  background-image: none !important;
+  color: #f5eadb !important;
+  border-top: 3px solid #c6a47b;
+}
+
+.showroom-footer > div > .rounded-2xl {
+  background: #634a35 !important;
+  border: 1px solid #96765a !important;
+  box-shadow: none !important;
+}
+
+.showroom-footer .text-gold {
+  color: #e1c39e !important;
+}
+
+.showroom-footer .btn-gold {
+  background: #e6cfaf !important;
+  color: #3e2b1e !important;
+  border: none !important;
+}
+
+.showroom-footer h3,
+.showroom-footer .font-display {
+  font-family: Georgia, serif !important;
+  font-weight: 500 !important;
+}
+
+.showroom-footer a:hover {
+  color: #f4d7b0 !important;
+}
+
+@media (max-width: 767px) {
+  .luxury-product-frame {
+    border-radius: 8px !important;
+  }
+}

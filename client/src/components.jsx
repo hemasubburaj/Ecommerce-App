@@ -1,3 +1,4 @@
+import './showroom-components.css';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ShieldCheck, Wallet, ArrowUp, Package, Truck, Home as HomeIcon, Store, Heart, Menu, Search, ShoppingCart, Star, User, X, ChevronDown, MessageCircle, Loader2, Instagram, Facebook, Youtube, Phone, Mail, MapPin } from 'lucide-react';
@@ -24,7 +25,7 @@ export function ProductCard({ p }) {
   const { add, wish, toggleWish } = useApp(); const d = disc(p); const out = p.stock <= 0; const liked = wish.includes(String(p._id));
   const nav = useNavigate();
   return (
-    <div className="group card flex h-full flex-col overflow-hidden transition hover:border-gold hover:shadow-md">
+    <div className="group card luxury-product-frame flex h-full flex-col overflow-hidden transition hover:border-gold hover:shadow-md">
       <div className="relative aspect-square overflow-hidden bg-stone-50">
         <Link to={`/product/${p.slug}`} aria-label={p.name}>
           <img src={img(p.images?.[0])} alt={p.name} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${p.images?.[1] ? 'group-hover:opacity-0' : 'group-hover:scale-[1.06]'}`} />
@@ -95,7 +96,7 @@ function Header() { // royal-header
   const name = settings.storeName || 'Store'; const [first, ...rest] = name.split(' '); const wa = String(settings.whatsapp || '').replace(/\D/g, '');
   const pill = 'rounded-full border border-gold px-5 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-gold transition hover:bg-gold hover:text-[#180810]';
   return (
-    <header className="sticky top-0 z-40 bg-white shadow-md">
+    <header className="showroom-header sticky top-0 z-40 bg-white shadow-md">
       {ann.length > 0 && <div className={`overflow-hidden border-b border-gold/40 bg-maroon-dark text-xs transition-all duration-300 ${scrolled ? 'max-h-0 border-0 py-0' : 'max-h-10 py-1.5'}`}><div className="marquee flex gap-16 whitespace-nowrap">{[...ann, ...ann, ...ann, ...ann].map((a, i) => <span key={i} className="tracking-wide text-white/95"><span className="mr-2 text-gold">✦</span>{a}</span>)}</div></div>}
       <div className="border-b border-gold/30 bg-gradient-to-b from-white to-[#F4EAEE]">
         <div className={`mx-auto flex max-w-7xl items-center gap-3 px-4 transition-all duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-8 ${scrolled ? 'py-2' : 'py-4'}`}>
@@ -122,7 +123,7 @@ function Header() { // royal-header
             <React.Fragment key={c._id}>
               {i > 0 && <span aria-hidden="true" className="mx-1 h-1.5 w-1.5 rotate-45 bg-gold/60" />}
               <div className="group static">
-                <Link to={`/category/${c.slug}`} className="relative flex items-center gap-1.5 px-4 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] transition hover:text-gold after:absolute after:inset-x-4 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition group-hover:after:scale-x-100">{c.name}{k.length > 0 && <ChevronDown size={14} />}</Link>
+                <Link to={`/category/${c.slug}`} className={`relative flex items-center gap-1.5 px-4 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] transition hover:text-gold after:absolute after:inset-x-4 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition group-hover:after:scale-x-100 ${loc.pathname.startsWith('/category/' + c.slug) ? 'text-gold after:scale-x-100' : ''}`}>{c.name}{k.length > 0 && <ChevronDown size={14} />}</Link>
                 {k.length > 0 && <div className="invisible absolute left-0 right-0 top-full border-t-2 border-gold bg-[#F4EAEE] text-stone-800 opacity-0 shadow-2xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <div className="mx-auto max-w-7xl p-6">
                     <div className="mb-4 flex items-center justify-between"><div><p className="font-display text-2xl font-bold text-maroon">Shop {c.name}</p><Orn /></div><Link to={`/category/${c.slug}`} className="text-sm font-bold uppercase tracking-wider text-maroon hover:underline">View all →</Link></div>
@@ -162,7 +163,7 @@ function Footer() { // royal-footer
   const L = ({ to, children }) => <li><Link to={to} className="group inline-flex items-center gap-2 text-[#F3E6EB]/80 transition hover:text-white"><span className="h-px w-3 bg-gold/60 transition-all group-hover:w-5 group-hover:bg-gold" />{children}</Link></li>;
   const Head = ({ children }) => <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-gold">{children}<span className="h-px flex-1 bg-gold/30" /></p>;
   return (
-    <footer className="relative mt-16 bg-[#180810] text-[#F3E6EB]" style={{ backgroundImage: 'radial-gradient(circle at 15% 0%, rgba(198, 161, 91,.14), transparent 45%), radial-gradient(circle at 90% 100%, rgba(67,24,47,.6), transparent 50%), repeating-linear-gradient(45deg, rgba(243, 233, 214,.025) 0 1px, transparent 1px 14px)' }}>
+    <footer className="showroom-footer relative mt-16 bg-[#180810] text-[#F3E6EB]" style={{ backgroundImage: 'radial-gradient(circle at 15% 0%, rgba(198, 161, 91,.14), transparent 45%), radial-gradient(circle at 90% 100%, rgba(67,24,47,.6), transparent 50%), repeating-linear-gradient(45deg, rgba(243, 233, 214,.025) 0 1px, transparent 1px 14px)' }}>
       <div className="h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
       <div className="mx-auto max-w-7xl px-4 pt-12">
         <div className="rounded-2xl border border-gold/40 bg-gradient-to-r from-[#58152F] via-[#260B18] to-[#58152F] p-6 shadow-2xl sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">

@@ -23,7 +23,7 @@ export default function Cart() {
   if (!cart.length) return <Empty title="Your cart is empty" text="Add something you like and it will show up here."><Link to="/shop" className="btn btn-primary">Start shopping</Link></Empty>;
   const apply = async () => { if (!code.trim()) return; try { const r = await api.post('/orders/quote', { items: toItems(cart), coupon: code }); setCoupon(r.data.coupon); setCode(''); notify('Coupon applied'); } catch (e) { notify(errMsg(e), 'err'); } };
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8"><h1 className="mb-6 text-3xl text-maroon">Shopping cart</h1>
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12"><h1 className="mb-6 text-3xl text-maroon">Shopping cart</h1>
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="space-y-3">{cart.map((i) => (
           <div key={i.key} className="card flex gap-4 p-3">

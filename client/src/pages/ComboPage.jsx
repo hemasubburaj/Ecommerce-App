@@ -27,7 +27,7 @@ export default function ComboPage() {
   const add = (go) => { if (!ready) return; addCombo(c, picks); if (go) nav('/cart'); };
   const hero = c.image || picks[0]?.images?.[0];
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
       <nav className="mb-4 text-xs text-stone-500"><Link to="/">Home</Link> / <Link to="/combos">Combos</Link> / <span className="text-stone-800">{c.title}</span></nav>
       <div className="grid gap-8 md:grid-cols-2">
         <div className="md:sticky md:top-36 md:self-start"><div className="overflow-hidden rounded-2xl border bg-stone-50">{hero && <img src={img(hero)} alt={c.title} className="w-full object-cover" />}</div></div>

@@ -34,7 +34,7 @@ export default function Checkout() {
   };
   const Fld = ({ k, label, ...r }) => <label className="block text-sm"><span className="mb-1 block font-medium">{label}</span><input className={`input ${errs[k] ? '!border-red-500' : ''}`} value={f[k]} onChange={set(k)} {...r} />{errs[k] && <span className="text-xs text-red-600">{errs[k]}</span>}</label>;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8"><h1 className="mb-6 text-3xl text-maroon">Checkout</h1>
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12"><h1 className="mb-6 text-3xl text-maroon">Checkout</h1>
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
           {user?.addresses?.length > 0 && <div className="card p-4"><p className="mb-2 text-sm font-semibold">Saved addresses</p><div className="flex flex-wrap gap-2">{user.addresses.map((a) => <button key={a._id} onClick={() => setF({ ...f, ...a })} className="rounded-lg border px-3 py-2 text-left text-xs hover:border-maroon"><b>{a.name}</b><br />{a.line1}, {a.city} {a.pincode}</button>)}</div></div>}

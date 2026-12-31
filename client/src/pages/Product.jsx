@@ -83,15 +83,15 @@ export default function Product() {
   const submitReview = async (e) => { e.preventDefault(); try { const r = await api.post(`/products/${p._id}/reviews`, rv); notify(r.data.message); setRv({ name: '', rating: 5, comment: '' }); } catch (x) { notify(errMsg(x), 'err'); } };
   const fbt = d.related.slice(0, 2).filter((x) => x.stock > 0 && !x.variants?.length);
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
       <nav className="mb-4 text-xs text-stone-500"><Link to="/">Home</Link> / {p.category && <><Link to={`/category/${p.category.slug}`}>{p.category.name}</Link> / </>}<span className="text-stone-800">{p.name}</span></nav>
       <div className="grid gap-8 md:grid-cols-2">
         <Gallery images={p.images?.length ? p.images : ['']} name={p.name} />
         <div>
-          {p.brand && <Link to={`/brand/${p.brand.slug}`} className="text-sm font-semibold text-masala hover:underline">{p.brand.name}</Link>}
-          <h1 className="mt-1 text-3xl text-maroon">{p.name}</h1>
+          {p.brand && <Link to={`/brand/${p.brand.slug}`} className="text-xs font-bold uppercase tracking-[0.2em] text-masala hover:underline">{p.brand.name}</Link>}
+          <h1 className="mt-1 text-3xl leading-tight text-maroon sm:text-4xl">{p.name}</h1>
           <div className="mt-2 flex items-center gap-3 text-sm">{p.numReviews > 0 ? <Stars value={p.rating} n={p.numReviews} /> : <span className="text-stone-400">No reviews yet</span>}{p.sku && <span className="text-stone-400">SKU: {p.sku}</span>}</div>
-          <div className="mt-4 flex items-baseline gap-3"><span className="text-3xl font-semibold text-maroon">{inr(price)}</span>{p.mrp > price && <><span className="text-lg text-stone-400 line-through">{inr(p.mrp)}</span><span className="rounded-full bg-maroon px-2 py-0.5 text-xs font-semibold text-white">{dc}% off</span></>}</div>
+          <div className="mt-4 flex items-baseline gap-3"><span className="font-display text-4xl font-bold text-maroon">{inr(price)}</span>{p.mrp > price && <><span className="text-lg text-stone-400 line-through">{inr(p.mrp)}</span><span className="rounded-full bg-maroon px-2 py-0.5 text-xs font-semibold text-white">{dc}% off</span></>}</div>
           <p className="mt-1 text-xs text-stone-500">Inclusive of all taxes</p>
           {p.highlights?.length > 0 && <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-stone-700">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
           {p.variants.length > 0 && <div className="mt-5"><p className="mb-2 text-sm font-semibold">Option</p><div className="flex flex-wrap gap-2">{p.variants.map((x) => <button key={x._id} disabled={x.stock <= 0} onClick={() => { setVid(x._id); setQty(1); }} className={`rounded-full border px-4 py-1.5 text-sm disabled:line-through disabled:opacity-40 ${vid === x._id ? 'border-maroon bg-maroon text-white' : 'hover:border-maroon'}`}>{x.label}</button>)}</div></div>}
@@ -106,7 +106,7 @@ export default function Product() {
         </div>
       </div>
       <SetContents p={p} />
-      <div className="mt-10"><div className="flex gap-6 border-b">{[['desc', 'Description'], ['specs', 'Specifications'], ['ship', 'Shipping & returns'], ['rev', `Reviews (${d.reviews.length})`]].map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 py-3 text-sm font-medium ${tab === k ? 'border-maroon text-maroon' : 'border-transparent text-stone-500'}`}>{l}</button>)}</div>
+      <div className="mt-10"><div className="no-scrollbar flex gap-6 overflow-x-auto whitespace-nowrap border-b">{[['desc', 'Description'], ['specs', 'Specifications'], ['ship', 'Shipping & returns'], ['rev', `Reviews (${d.reviews.length})`]].map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 py-3 text-sm font-medium ${tab === k ? 'border-maroon text-maroon' : 'border-transparent text-stone-500'}`}>{l}</button>)}</div>
         <div className="py-5 text-sm text-stone-700">
           {tab === 'desc' && <p className="max-w-3xl whitespace-pre-line">{p.description || 'No description provided.'}</p>}
           {tab === 'specs' && (p.specs?.length ? <table className="w-full max-w-xl text-left"><tbody>{p.specs.map((x, i) => <tr key={i} className="border-b"><th className="w-1/3 py-2 font-medium">{x.k}</th><td>{x.v}</td></tr>)}</tbody></table> : <p>No specifications listed.</p>)}
